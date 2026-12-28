@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Wallet } from "lucide-react";
 import { STOCK_LABEL } from "@/domain/stock";
 import type { ProductCardView } from "../view-models";
 import { Price } from "./price";
@@ -40,7 +41,15 @@ export function ProductCard({ product }: { product: ProductCardView }) {
         <h3 className="text-sm font-medium leading-6 text-ink">{product.name}</h3>
         <p className="line-clamp-1 text-xs text-muted">{product.tagline}</p>
         <div className="mt-1"><RatingStars average={product.rating.average} count={product.rating.count} /></div>
-        <div className="mt-auto pt-2"><Price price={product.price} /></div>
+        <div className="mt-auto pt-2">
+          <Price price={product.price} />
+          {product.stock !== "out_of_stock" && (
+            <span className="mt-1.5 inline-flex w-fit items-center gap-1 rounded-full bg-sand px-2 py-0.5 text-[11px] text-ink/70">
+              <Wallet className="size-3" />
+              الدفع عند الاستلام
+            </span>
+          )}
+        </div>
       </div>
     </Link>
   );
