@@ -25,3 +25,6 @@ npm-debug.log*
 # test / tooling output
 coverage/
 *.tsbuildinfo
+
+# custom build output
+.nextbuild/
