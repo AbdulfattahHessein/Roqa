@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MessageCircle, Search } from "lucide-react";
 import { whatsappHref } from "@/features/catalog/whatsapp";
 import { cn } from "@/lib/utils";
-import { actionSolid } from "@/components/ui/action";
+import { actionSolid, actionXs } from "@/components/ui/action";
 import { WhatsappNumberText } from "@/components/whatsapp-number-text";
 
 const nav = [
@@ -44,7 +44,8 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
               rel="noreferrer"
               className={cn(
                 actionSolid,
-                "h-8 gap-1.5 px-3 text-[11px] md:h-9 md:gap-2 md:px-4 md:text-xs",
+                actionXs,
+                "gap-1.5 text-[11px] md:h-9 md:gap-2 md:px-4 md:text-xs",
               )}
             >
               <MessageCircle className="size-3.5 md:size-4" />

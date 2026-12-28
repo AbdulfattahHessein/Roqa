@@ -6,7 +6,7 @@ import { RatingStars } from "@/features/catalog/components/rating-stars";
 import { getCategories, getFeaturedProducts, getStorefrontProducts } from "@/features/catalog/queries";
 import { whatsappHref } from "@/features/catalog/whatsapp";
 import { cn } from "@/lib/utils";
-import { actionLg, actionOutline, actionSolid } from "@/components/ui/action";
+import { actionLg, actionOutline, actionSm, actionSolid } from "@/components/ui/action";
 
 // ISR: the page is generated once and rebuilt on demand when رقية edits a product.
 export const revalidate = 60;
@@ -45,7 +45,8 @@ export default async function HomePage() {
                 rel="noreferrer"
                 className={cn(
                   actionOutline,
-                  "h-10 self-center px-5 text-xs sm:h-12 sm:px-6 sm:text-sm",
+                  actionSm,
+                  "self-center sm:h-12 sm:px-6 sm:text-sm",
                 )}
               >
                 استشارة على واتساب

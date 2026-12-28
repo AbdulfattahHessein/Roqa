@@ -6,7 +6,7 @@ import { formatMoney } from "@/domain/money";
 import type { ProductVariantView } from "../view-models";
 import { whatsappHref } from "../whatsapp";
 import { cn } from "@/lib/utils";
-import { actionLg, actionOutline, actionSolid } from "@/components/ui/action";
+import { actionLg, actionOutline, actionSm, actionSolid } from "@/components/ui/action";
 
 export function VariantPicker({
   variants,
@@ -95,7 +95,8 @@ export function VariantPicker({
           rel="noreferrer"
           className={cn(
             actionOutline,
-            "h-10 self-center px-5 text-xs sm:h-12 sm:flex-1 sm:px-6 sm:text-sm",
+            actionSm,
+            "self-center sm:h-12 sm:flex-1 sm:px-6 sm:text-sm",
           )}
         >
           <MessageCircle className="size-4" />
