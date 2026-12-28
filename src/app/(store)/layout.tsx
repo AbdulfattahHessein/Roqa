@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MessageCircle, Search } from "lucide-react";
 import { whatsappHref } from "@/features/catalog/whatsapp";
+import { WhatsappNumberText } from "@/components/whatsapp-number-text";
 
 const nav = [
   { href: "/", label: "الرئيسية" },
@@ -76,6 +77,11 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
                   كلميني على واتساب
                 </a>
               </li>
+              <li>
+                <span className="text-muted/80">واتساب: </span>
+                <WhatsappNumberText className="text-ink hover:text-rose-dark" />
+              </li>
+              <li><Link href="/contact" className="hover:text-rose-dark">تواصلي معانا</Link></li>
             </ul>
           </div>
         </div>
