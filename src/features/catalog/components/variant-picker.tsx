@@ -58,17 +58,31 @@ export function VariantPicker({
       </p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <button
-          type="button"
-          disabled={soldOut}
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-rose-dark text-sm font-medium text-white transition-colors hover:bg-ink disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          <ShoppingBag className="size-4" />
-          أضيفي للسلة
-        </button>
+        {soldOut ? (
+          <button
+            type="button"
+            disabled
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-rose-dark text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <ShoppingBag className="size-4" />
+            خلص من المخزن
+          </button>
+        ) : (
+          <a
+            href={whatsappHref(
+              `مرحبا، عايزة أطلب ${productName}${variant ? ` — ${variant.value}` : ""} (${productSlug})`,
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-rose-dark text-sm font-medium text-white transition-colors hover:bg-ink"
+          >
+            <MessageCircle className="size-4" />
+            اطلبي على واتساب
+          </a>
+        )}
         <a
           href={whatsappHref(
-            `مرحبا، عايزة أطلب ${productName}${variant ? ` — ${variant.value}` : ""} (${productSlug})`,
+            `مرحبا، عايزة أسأل عن ${productName}${variant ? ` — ${variant.value}` : ""}`,
           )}
           target="_blank"
           rel="noreferrer"
@@ -79,7 +93,7 @@ export function VariantPicker({
         </a>
       </div>
       <p className="text-[11px] text-muted">
-        السلة والدفع بالمحافظ هتيجي في المرحلة الجاية — دلوقتي الطلب بيتم على واتساب.
+        الطلب بيتم على واتساب دلوقتي — السلة والدفع بالمحافظ هتيجي في المرحلة الجاية.
       </p>
     </div>
   );

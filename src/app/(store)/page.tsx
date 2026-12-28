@@ -7,7 +7,7 @@ import { getCategories, getFeaturedProducts, getStorefrontProducts } from "@/fea
 import { whatsappHref } from "@/features/catalog/whatsapp";
 
 // ISR: the page is generated once and rebuilt on demand when رقية edits a product.
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [featured, categories, newest] = await Promise.all([

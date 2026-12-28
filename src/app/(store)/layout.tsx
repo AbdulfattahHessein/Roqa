@@ -47,6 +47,15 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
             </a>
           </div>
         </div>
+        <div className="border-t border-line/70 md:hidden">
+          <nav className="mx-auto flex w-full max-w-6xl items-center gap-4 overflow-x-auto px-4 py-2 text-xs text-ink/80">
+            {nav.map((item) => (
+              <Link key={item.href} href={item.href} className="whitespace-nowrap transition-colors hover:text-rose-dark">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </header>
 
       <main className="flex-1">{children}</main>
@@ -70,8 +79,11 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
           <div className="text-sm">
             <p className="mb-3 font-medium text-ink">مساعدة</p>
             <ul className="space-y-2 text-muted">
-              <li>الشحن والاستبدال</li>
-              <li>سياسة الخصوصية</li>
+              <li>
+                <a href={whatsappHref("عايزة أعرف تفاصيل الشحن والاستبدال")} className="hover:text-rose-dark">
+                  الشحن والاستبدال
+                </a>
+              </li>
               <li>
                 <a href={whatsappHref("محتاجة مساعدة في طلب")} className="hover:text-rose-dark">
                   كلميني على واتساب

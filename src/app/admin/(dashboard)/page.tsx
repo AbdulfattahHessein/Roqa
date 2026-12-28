@@ -14,7 +14,7 @@ export default async function AdminOverviewPage() {
   const [products, stats] = await Promise.all([service.list(), service.stats()]);
 
   const lowStock = products.filter((product) =>
-    product.variants.some((variant) => variant.stock <= 5),
+    product.variants.some((variant) => variant.stock > 0 && variant.stock <= 5),
   );
 
   return (

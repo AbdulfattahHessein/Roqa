@@ -12,7 +12,7 @@ import { VariantPicker } from "@/features/catalog/components/variant-picker";
 import { getProductBySlug, getPublishedSlugs } from "@/features/catalog/queries";
 import { whatsappHref } from "@/features/catalog/whatsapp";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const slugs = await getPublishedSlugs();
