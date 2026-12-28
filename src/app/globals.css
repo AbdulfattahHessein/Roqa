@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf6f0;
+  --color-sand: #f3e7da;
+  --color-blush: #f2dcd5;
+  --color-ink: #2a2320;
+  --color-muted: #8a7b71;
+  --color-rose: #c98b7e;
+  --color-rose-dark: #a96253;
+  --color-line: #e8dbd0;
+
+  --font-sans: var(--font-plex), "Segoe UI", sans-serif;
+
+  --radius-xl2: 1.25rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-feature-settings: "kern";
+}
+
+/* Arabic text sits better with slightly looser leading */
+p, li {
+  line-height: 1.9;
+}

@@ -1,0 +1,15 @@
+import { chromium } from "playwright-core";
+const base = "http://localhost:3000";
+const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const page = await context.newPage();
+await page.goto(base + "/admin/login", { waitUntil: "networkidle" });
+await page.fill("#email", "admin@roqa.shop");
+await page.fill("#password", "RoqaDemo2026!");
+await page.click('button[type="submit"]');
+await page.waitForURL("**/admin", { timeout: 30000 });
+await page.goto(base + "/admin/products", { waitUntil: "networkidle" });
+await page.waitForTimeout(800);
+await page.screenshot({ path: "/downloads/roqa2/admin-products-phone.png", fullPage: false });
+console.log("ok", (await page.locator("body").innerText()).slice(0, 60).replace(/\n/g, " "));
+await browser.close();
