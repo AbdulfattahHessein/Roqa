@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
 
+  // Keep the Prisma client out of the bundle: it is required at runtime from
+  // node_modules, so the build never copies its engine into .next.
+  serverExternalPackages: ["@prisma/client", ".prisma/client"],
+
   experimental: {
     typedRoutes: false,
   },
