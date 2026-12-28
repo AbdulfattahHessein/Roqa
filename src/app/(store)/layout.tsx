@@ -65,7 +65,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
           <div>
             <p className="text-lg font-semibold tracking-[0.2em] text-rose-dark">ROQA</p>
             <p className="mt-2 max-w-xs text-sm leading-7 text-muted">
-              منتجات عناية ومكياج مختارة بعناية. الشحن لكل محافظات مصر، والدفع بالمحافظ الإلكترونية أو إنستاباي.
+              منتجات عناية ومكياج مختارة بعناية. الشحن لكل محافظات مصر، والدفع عند الاستلام أو فودافون كاش وإنستاباي.
             </p>
           </div>
           <div className="text-sm">

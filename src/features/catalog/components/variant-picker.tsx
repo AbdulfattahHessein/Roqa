@@ -61,6 +61,10 @@ export function VariantPicker({
             : "الدرجة دي خلصت، اختاري درجة تانية"}
       </p>
 
+      <p className="text-[11px] text-muted">
+        شحن ٢-٤ أيام لكل مصر · مجاني فوق ٧٥٠ ج.م · الدفع عند الاستلام أو المحافظ
+      </p>
+
       <div className="flex flex-col gap-2 sm:flex-row">
         {soldOut ? (
           <button

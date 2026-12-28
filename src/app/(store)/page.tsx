@@ -27,7 +27,7 @@ export default async function HomePage() {
             </h1>
             <p className="max-w-md text-sm leading-8 text-muted">
               منتجات مختارة للبشرة والشعر والمكياج، بأسعار واضحة ومكونات مكتوبة بالتفصيل.
-              الشحن لكل مصر، والدفع بالمحافظ الإلكترونية أو إنستاباي.
+              الشحن لكل مصر، والدفع عند الاستلام أو فودافون كاش وإنستاباي.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -63,7 +63,7 @@ export default async function HomePage() {
       <section className="mt-8 grid gap-3 sm:grid-cols-3">
         {[
           { icon: Truck, title: "شحن لكل مصر", body: "٢-٤ أيام عمل، والشحن مجاني فوق ٧٥٠ ج.م" },
-          { icon: Wallet, title: "دفع سهل", body: "فودافون كاش، إنستاباي، أو أي محفظة إلكترونية" },
+          { icon: Wallet, title: "دفع سهل", body: "عند الاستلام، فودافون كاش، أو إنستاباي" },
           { icon: Sparkles, title: "منتجات مختارة", body: "كل منتج بنكتب مكوناته وطريقة استخدامه" },
         ].map((item) => (
           <div key={item.title} className="flex items-start gap-3 rounded-2xl border border-line bg-white p-4">

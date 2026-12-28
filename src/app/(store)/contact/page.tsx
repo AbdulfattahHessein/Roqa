@@ -50,7 +50,11 @@ export default function ContactPage() {
           </li>
           <li className="flex items-start gap-3">
             <MapPin className="mt-0.5 size-4 shrink-0 text-rose-dark" />
-            <span>الدفع عند الاستلام، أو فودافون كاش وإنستاباي وأي محفظة إلكترونية.</span>
+            <span>الدفع عند الاستلام أو فودافون كاش وإنستاباي وأي محفظة إلكترونية.</span>
+          </li>
+          <li className="flex items-start gap-3">
+            <MessageCircle className="mt-0.5 size-4 shrink-0 text-rose-dark" />
+            <span>بنأكد كل طلب على واتساب قبل الشحن.</span>
           </li>
         </ul>
       </div>
