@@ -5,6 +5,8 @@ import { ProductCard } from "@/features/catalog/components/product-card";
 import { RatingStars } from "@/features/catalog/components/rating-stars";
 import { getCategories, getFeaturedProducts, getStorefrontProducts } from "@/features/catalog/queries";
 import { whatsappHref } from "@/features/catalog/whatsapp";
+import { cn } from "@/lib/utils";
+import { actionLg, actionOutline, actionSolid } from "@/components/ui/action";
 
 // ISR: the page is generated once and rebuilt on demand when رقية edits a product.
 export const revalidate = 60;
@@ -29,10 +31,10 @@ export default async function HomePage() {
               منتجات مختارة للبشرة والشعر والمكياج، بأسعار واضحة ومكونات مكتوبة بالتفصيل.
               الشحن لكل مصر، والدفع عند الاستلام أو فودافون كاش وإنستاباي.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/shop"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-rose-dark px-6 text-sm font-medium text-white transition-colors hover:bg-ink"
+                className={cn(actionSolid, actionLg, "w-full sm:w-auto")}
               >
                 اتصفحي المتجر
                 <ArrowLeft className="size-4" />
@@ -41,7 +43,10 @@ export default async function HomePage() {
                 href={whatsappHref("عايزة أستشير في اختيار منتج")}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-11 items-center rounded-full border border-rose-dark px-6 text-sm font-medium text-rose-dark transition-colors hover:bg-white"
+                className={cn(
+                  actionOutline,
+                  "h-10 self-center px-5 text-xs sm:h-12 sm:px-6 sm:text-sm",
+                )}
               >
                 استشارة على واتساب
               </a>

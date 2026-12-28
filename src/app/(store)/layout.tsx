@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { MessageCircle, Search } from "lucide-react";
 import { whatsappHref } from "@/features/catalog/whatsapp";
+import { cn } from "@/lib/utils";
+import { actionSolid } from "@/components/ui/action";
 import { WhatsappNumberText } from "@/components/whatsapp-number-text";
 
 const nav = [
@@ -32,17 +34,20 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
             <Link
               href="/shop"
               aria-label="ابحثي عن منتج"
-              className="grid size-9 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-rose"
+              className="grid size-8 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-rose md:size-9"
             >
-              <Search className="size-4" />
+              <Search className="size-3.5 md:size-4" />
             </Link>
             <a
               href={whatsappHref("عايزة أسأل عن منتج من روقا")}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-9 items-center gap-2 rounded-full bg-rose-dark px-4 text-xs font-medium text-white transition-colors hover:bg-ink"
+              className={cn(
+                actionSolid,
+                "h-8 gap-1.5 px-3 text-[11px] md:h-9 md:gap-2 md:px-4 md:text-xs",
+              )}
             >
-              <MessageCircle className="size-4" />
+              <MessageCircle className="size-3.5 md:size-4" />
               واتساب
             </a>
           </div>

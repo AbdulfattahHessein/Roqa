@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Clock, MapPin, MessageCircle, Truck } from "lucide-react";
 import { WhatsappNumberText } from "@/components/whatsapp-number-text";
 import { whatsappHref } from "@/features/catalog/whatsapp";
+import { cn } from "@/lib/utils";
+import { actionLg, actionSolid } from "@/components/ui/action";
 
 export const metadata: Metadata = {
   title: "تواصلي معانا",
@@ -33,7 +35,7 @@ export default function ContactPage() {
           href={whatsappHref("مرحبا، عايزة أستشير في منتج من روقا")}
           target="_blank"
           rel="noreferrer"
-          className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-rose-dark px-6 text-sm font-medium text-white transition-colors hover:bg-ink"
+          className={cn(actionSolid, actionLg, "mt-6 w-full sm:w-auto")}
         >
           <MessageCircle className="size-4" />
           افتحي محادثة واتساب

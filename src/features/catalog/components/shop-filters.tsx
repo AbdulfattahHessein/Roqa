@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import type { CategoryView } from "../view-models";
 import { cn } from "@/lib/utils";
+import { actionMd, actionSolid } from "@/components/ui/action";
 
 /**
  * Filters are plain links and a GET form: the URL is the state, so the page stays
@@ -36,7 +37,7 @@ export function ShopFilters({
         {sort && <input type="hidden" name="sort" value={sort} />}
         <button
           type="submit"
-          className="h-11 rounded-full bg-rose-dark px-6 text-sm font-medium text-white transition-colors hover:bg-ink"
+          className={cn(actionSolid, actionMd, "w-full sm:w-auto")}
         >
           ابحثي
         </button>
@@ -67,7 +68,7 @@ export function ShopFilters({
               key={option.key}
               href={buildHref({ search, category: activeCategory, sort: option.key })}
               className={cn(
-                "rounded-full px-3 py-1 text-xs transition",
+                "inline-flex h-8 items-center rounded-full px-3 text-xs transition",
                 (sort ?? "newest") === option.key ? "bg-ink text-white" : "bg-white text-ink hover:bg-sand",
               )}
             >
@@ -85,7 +86,7 @@ function FilterChip({ href, active, label }: { href: string; active: boolean; la
     <Link
       href={href}
       className={cn(
-        "rounded-full border px-4 py-1.5 text-xs transition",
+        "inline-flex h-8 items-center rounded-full border px-4 text-xs transition",
         active ? "border-rose-dark bg-blush text-rose-dark" : "border-line bg-white text-ink hover:border-rose",
       )}
     >

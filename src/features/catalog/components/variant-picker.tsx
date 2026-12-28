@@ -6,6 +6,7 @@ import { formatMoney } from "@/domain/money";
 import type { ProductVariantView } from "../view-models";
 import { whatsappHref } from "../whatsapp";
 import { cn } from "@/lib/utils";
+import { actionLg, actionOutline, actionSolid } from "@/components/ui/action";
 
 export function VariantPicker({
   variants,
@@ -65,12 +66,12 @@ export function VariantPicker({
         شحن ٢-٤ أيام لكل مصر · مجاني فوق ٧٥٠ ج.م · الدفع عند الاستلام أو المحافظ
       </p>
 
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row">
         {soldOut ? (
           <button
             type="button"
             disabled
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-rose-dark text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className={cn(actionSolid, actionLg, "w-full sm:flex-1")}
           >
             <ShoppingBag className="size-4" />
             خلص من المخزن
@@ -80,7 +81,7 @@ export function VariantPicker({
             href={whatsappHref(orderMessage)}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-rose-dark text-sm font-medium text-white transition-colors hover:bg-ink"
+            className={cn(actionSolid, actionLg, "w-full sm:flex-1")}
           >
             <MessageCircle className="size-4" />
             اطلبي على واتساب
@@ -92,7 +93,10 @@ export function VariantPicker({
           )}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-rose-dark text-sm font-medium text-rose-dark transition-colors hover:bg-blush"
+          className={cn(
+            actionOutline,
+            "h-10 self-center px-5 text-xs sm:h-12 sm:flex-1 sm:px-6 sm:text-sm",
+          )}
         >
           <MessageCircle className="size-4" />
           اسألي على واتساب
