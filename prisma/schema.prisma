@@ -1,6 +1,8 @@
 // Roqa — data model (phase 1: catalogue + product admin)
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  // linux for local dev, windows for the IIS/HttpPlatform host
+  binaryTargets = ["native", "windows"]
 }
 
 datasource db {
