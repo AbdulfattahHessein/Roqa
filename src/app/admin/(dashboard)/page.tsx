@@ -13,8 +13,20 @@ export default async function AdminOverviewPage() {
   const service = new ProductAdminService(productRepository);
   const [products, stats] = await Promise.all([service.list(), service.stats()]);
 
-  const lowStock = products.filter((product) =>
-    product.variants.some((variant) => variant.stock > 0 && variant.stock <= 5),
+  // A product is running low when one of its sizes is. The badge must name that
+  // size, not the total: 18 + 3 reads as a healthy 21 and hides the 3.
+  const lowStock = products
+    .map((product) => ({
+      product,
+      tightest: product.variants
+        .filter((variant) => variant.stock > 0 && variant.stock <= 5)
+        .sort((a, b) => a.stock - b.stock)[0],
+    }))
+    .filter((row) => Boolean(row.tightest));
+
+  const soldOut = products.filter(
+    (product) =>
+      product.variants.length > 0 && product.variants.every((variant) => variant.stock <= 0),
   );
 
   return (
@@ -60,12 +72,26 @@ export default async function AdminOverviewPage() {
         <Card>
           <CardHeader><CardTitle>مخزون قرب يخلص</CardTitle></CardHeader>
           <CardContent className="flex flex-col gap-2">
-            {lowStock.slice(0, 5).map((product) => (
+            {lowStock.slice(0, 5).map(({ product, tightest }) => (
               <div key={product.id} className="flex items-center justify-between text-sm">
                 <span className="text-ink">{product.name}</span>
                 <Badge variant="warning">
-                  {product.variants.reduce((sum, variant) => sum + variant.stock, 0)} قطعة
+                  {tightest!.value} · {tightest!.stock} قطعة
                 </Badge>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+
+      {soldOut.length > 0 && (
+        <Card>
+          <CardHeader><CardTitle>خلص من المخزن</CardTitle></CardHeader>
+          <CardContent className="flex flex-col gap-2">
+            {soldOut.slice(0, 5).map((product) => (
+              <div key={product.id} className="flex items-center justify-between text-sm">
+                <span className="text-ink">{product.name}</span>
+                <Badge variant="muted">0 قطعة</Badge>
               </div>
             ))}
           </CardContent>

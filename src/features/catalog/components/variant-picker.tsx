@@ -20,6 +20,8 @@ export function VariantPicker({
   const [selected, setSelected] = useState(firstAvailable >= 0 ? firstAvailable : 0);
   const variant = variants[selected];
   const soldOut = !variant || variant.stock <= 0;
+  const allSoldOut = variants.length > 0 && variants.every((item) => item.stock <= 0);
+  const orderMessage = `مرحبا، عايزة أطلب ${productName}${variant ? ` — ${variant.value}` : ""} (${productSlug})`;
 
   return (
     <div className="flex flex-col gap-4">
@@ -52,9 +54,11 @@ export function VariantPicker({
       )}
 
       <p className="text-sm text-muted">
-        {variant && variant.stock > 0
-          ? `متوفر ${variant.stock} قطعة — السعر ${formatMoney(variant.price)}`
-          : "الدرجة دي خلصت، اختاري درجة تانية"}
+        {allSoldOut
+          ? "المنتج خلص من المخزن دلوقتي — كلميني على واتساب وأقولك إمتى هيرجع"
+          : variant && variant.stock > 0
+            ? `متوفر ${variant.stock} قطعة — السعر ${formatMoney(variant.price)}`
+            : "الدرجة دي خلصت، اختاري درجة تانية"}
       </p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -69,9 +73,7 @@ export function VariantPicker({
           </button>
         ) : (
           <a
-            href={whatsappHref(
-              `مرحبا، عايزة أطلب ${productName}${variant ? ` — ${variant.value}` : ""} (${productSlug})`,
-            )}
+            href={whatsappHref(orderMessage)}
             target="_blank"
             rel="noreferrer"
             className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-rose-dark text-sm font-medium text-white transition-colors hover:bg-ink"
@@ -95,6 +97,26 @@ export function VariantPicker({
       <p className="text-[11px] text-muted">
         الطلب بيتم على واتساب دلوقتي — السلة والدفع بالمحافظ هتيجي في المرحلة الجاية.
       </p>
+
+      {!soldOut && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 px-4 py-3 backdrop-blur md:hidden">
+          <div className="mx-auto flex max-w-6xl items-center gap-3">
+            <div className="flex flex-col leading-tight">
+              <span className="text-[11px] text-muted">السعر</span>
+              <span className="text-sm font-semibold text-ink">{formatMoney(variant.price)}</span>
+            </div>
+            <a
+              href={whatsappHref(orderMessage)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-rose-dark text-sm font-medium text-white transition-colors hover:bg-ink"
+            >
+              <MessageCircle className="size-4" />
+              اطلبي على واتساب
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

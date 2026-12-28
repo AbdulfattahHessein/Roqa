@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!product) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6">
+    <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-24 md:pb-6">
       <nav className="flex items-center gap-2 text-xs text-muted">
         <Link href="/" className="hover:text-rose-dark">الرئيسية</Link>
         <span>/</span>
