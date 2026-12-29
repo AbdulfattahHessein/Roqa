@@ -17,7 +17,7 @@ export class PrismaProductRepository implements ProductRepository {
   constructor(private readonly db: PrismaClient) {}
 
   async listPublished(filter: ProductFilter = {}): Promise<ProductRecord[]> {
-    return this.db.product.findMany({
+    const products = await this.db.product.findMany({
       where: {
         status: "PUBLISHED",
         ...(filter.featuredOnly ? { featured: true } : {}),
@@ -26,8 +26,19 @@ export class PrismaProductRepository implements ProductRepository {
       },
       include: fullInclude,
       orderBy: orderFor(filter.sort),
-      ...(filter.take ? { take: filter.take } : {}),
     });
+
+    // Price sorting has to use the price the shopper actually sees. The card shows
+    // the sale price when there is one, so ordering by priceMinor alone puts a
+    // discounted 520 (shown as 449) above an undiscounted 480. Sort here, then
+    // take, so a limited list is still the cheapest or dearest of all of them.
+    if (filter.sort === "price_asc" || filter.sort === "price_desc") {
+      const effective = (product: ProductRecord) => product.salePriceMinor ?? product.priceMinor;
+      const direction = filter.sort === "price_asc" ? 1 : -1;
+      products.sort((a, b) => (effective(a) - effective(b)) * direction);
+    }
+
+    return filter.take ? products.slice(0, filter.take) : products;
   }
 
   async findPublishedBySlug(slug: string): Promise<ProductRecord | null> {
