@@ -22,11 +22,14 @@ export function VariantPicker({
   const variant = variants[selected];
   const soldOut = !variant || variant.stock <= 0;
   const allSoldOut = variants.length > 0 && variants.every((item) => item.stock <= 0);
+  // One size means nothing to pick: the size moves into the stock line instead of
+  // taking a label and a row of chips of its own.
+  const singleVariant = variants.length === 1;
   const orderMessage = `مرحبا، عايزة أطلب ${productName}${variant ? ` — ${variant.value}` : ""} (${productSlug})`;
 
   return (
     <div className="flex flex-col gap-4">
-      {variants.length > 0 && (
+      {!singleVariant && variants.length > 0 && (
         <div className="flex flex-col gap-2">
           <p className="text-sm font-medium text-ink">
             {variants[0].name}
@@ -58,7 +61,7 @@ export function VariantPicker({
         {allSoldOut
           ? "المنتج خلص من المخزن دلوقتي — كلميني على واتساب وأقولك إمتى هيرجع"
           : variant && variant.stock > 0
-            ? `متوفر ${variant.stock} قطعة — السعر ${formatMoney(variant.price)}`
+            ? `${singleVariant ? `${variant.value} · ` : ""}متوفر ${variant.stock} قطعة — السعر ${formatMoney(variant.price)}`
             : "الدرجة دي خلصت، اختاري درجة تانية"}
       </p>
 
