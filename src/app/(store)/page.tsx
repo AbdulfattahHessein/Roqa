@@ -31,7 +31,7 @@ export default async function HomePage() {
               منتجات مختارة للبشرة والشعر والمكياج، بأسعار واضحة ومكونات مكتوبة بالتفصيل.
               الشحن لكل مصر، والدفع عند الاستلام أو فودافون كاش وإنستاباي.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/shop"
                 className={cn(actionSolid, actionLg, "w-full sm:w-auto")}
