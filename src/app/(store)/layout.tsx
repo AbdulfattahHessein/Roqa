@@ -66,7 +66,7 @@ export default function StoreLayout({ children }: { children: React.ReactNode })
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mt-16 border-t border-line bg-sand/60">
+      <footer className="mt-16 border-t border-line bg-sand/60 pb-20 md:pb-0">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
           <div>
             <p className="text-lg font-semibold tracking-[0.2em] text-rose-dark">ROQA</p>
