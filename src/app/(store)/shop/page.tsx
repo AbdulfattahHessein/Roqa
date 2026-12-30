@@ -4,7 +4,11 @@ import { ShopFilters } from "@/features/catalog/components/shop-filters";
 import { getCategories, getStorefrontProducts } from "@/features/catalog/queries";
 import type { ProductSort } from "@/lib/repositories/types";
 
-export const metadata: Metadata = { title: "المتجر" };
+export const metadata: Metadata = {
+  title: "المتجر",
+  description:
+    "كل منتجات روقا: عناية بالبشرة، مكياج، عناية بالشعر وعطور — أسعار واضحة، شحن لكل مصر، والدفع عند الاستلام.",
+};
 
 const SORTS: ProductSort[] = ["newest", "price_asc", "price_desc"];
 

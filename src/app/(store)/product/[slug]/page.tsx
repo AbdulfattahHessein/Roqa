@@ -29,7 +29,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: `${product.name} | Roqa`,
       description: product.tagline,
+      type: "website",
+      siteName: "Roqa | روقا",
+      locale: "ar_EG",
+      url: `/product/${product.slug}`,
       images: product.image ? [{ url: product.image.url }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} | Roqa`,
+      description: product.tagline,
+      images: product.image ? [product.image.url] : undefined,
     },
   };
 }

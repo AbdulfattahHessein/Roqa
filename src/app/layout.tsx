@@ -9,8 +9,13 @@ const plex = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
+// The share preview must point at the real domain. A build without
+// NEXT_PUBLIC_SITE_URL used to fall back to localhost, so every WhatsApp or
+// Facebook preview of a product link carried an unreachable image.
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://roqa.flyasp.net";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Roqa | روقا — عناية ومكياج",
     template: "%s | Roqa",
@@ -21,6 +26,23 @@ export const metadata: Metadata = {
     title: "Roqa | روقا",
     description: "متجر مستحضرات تجميل وعناية بالبشرة والشعر.",
     type: "website",
+    siteName: "Roqa | روقا",
+    locale: "ar_EG",
+    url: "/",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Roqa | روقا — عناية ومكياج",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Roqa | روقا",
+    description: "متجر مستحضرات تجميل وعناية بالبشرة والشعر.",
+    images: ["/og-image.png"],
   },
 };
 
