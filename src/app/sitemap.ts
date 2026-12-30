@@ -3,9 +3,11 @@ import { getCategories, getPublishedSlugs } from "@/features/catalog/queries";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://roqa.flyasp.net";
 
-// Regenerate hourly so a product added in the admin shows up for search engines
-// without a redeploy.
-export const revalidate = 3600;
+// Read the catalogue on every request. Prerendered at build time the list went
+// stale: it shipped with 14 of the 15 published products, missing the sold-out
+// one, because it was generated from the build database rather than the live one.
+// A sitemap is a handful of URLs, so generating it per request costs nothing.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
