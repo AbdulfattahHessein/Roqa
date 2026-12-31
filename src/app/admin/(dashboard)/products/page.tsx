@@ -9,6 +9,7 @@ import { formatMoney } from "@/domain/money";
 import { STOCK_LABEL, stockStatus } from "@/domain/stock";
 import { toCardView } from "@/features/catalog/queries";
 import { deleteProductAction, toggleStatusAction } from "@/features/admin/products/actions";
+import { ConfirmSubmitButton } from "@/features/admin/products/components/confirm-submit-button";
 import { ProductAdminService } from "@/features/admin/products/service";
 import { productRepository } from "@/server/container";
 
@@ -112,9 +113,19 @@ export default async function AdminProductsPage({
                           name="status"
                           value={product.status === "PUBLISHED" ? "DRAFT" : "PUBLISHED"}
                         />
-                        <Button type="submit" variant="subtle" size="sm">
-                          {product.status === "PUBLISHED" ? "إخفاء" : "نشر"}
-                        </Button>
+                        {product.status === "PUBLISHED" ? (
+                          <ConfirmSubmitButton
+                            confirmMessage={`تخفي «${product.name}» من المتجر؟ تقدر ترجعي تنشريه في أي وقت.`}
+                            variant="subtle"
+                            size="sm"
+                          >
+                            إخفاء
+                          </ConfirmSubmitButton>
+                        ) : (
+                          <Button type="submit" variant="subtle" size="sm">
+                            نشر
+                          </Button>
+                        )}
                       </form>
                       <Button asChild variant="outline" size="sm">
                         <Link href={`/admin/products/${product.id}`} aria-label={`تعديل ${product.name}`}>

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
+import { ConfirmSubmitButton } from "@/features/admin/products/components/confirm-submit-button";
 import { ProductForm } from "@/features/admin/products/components/product-form";
 import { deleteProductAction } from "@/features/admin/products/actions";
-import { Button } from "@/components/ui/button";
 import { ProductAdminService } from "@/features/admin/products/service";
 import { productRepository } from "@/server/container";
 
@@ -22,7 +22,13 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
         </div>
         <form action={deleteProductAction}>
           <input type="hidden" name="id" value={product.id} />
-          <Button type="submit" variant="danger" size="sm">حذف المنتج</Button>
+          <ConfirmSubmitButton
+            confirmMessage={`هتحذفي «${product.name}» نهائيًا؟ مش هينفع ترجعيه تاني.`}
+            variant="danger"
+            size="sm"
+          >
+            حذف المنتج
+          </ConfirmSubmitButton>
         </form>
       </div>
       <ProductForm
